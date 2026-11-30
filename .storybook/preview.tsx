@@ -17,6 +17,9 @@ const preview: Preview = {
       return <Story />;
     },
   ],
-  parameters: { layout: 'centered' },
+  parameters: {
+    layout: 'centered',
+    options: { storySort: { order: ['Home', 'Components', 'Tokens', 'README'] } },
+  },
 };
 export default preview;
