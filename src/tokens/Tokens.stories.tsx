@@ -1,14 +1,31 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const COLORS = ['bg', 'panel', 'panel-2', 'raise', 'border', 'border-strong', 'fg', 'fg-2', 'fg-3', 'accent', 'accent-soft', 'ok', 'warn', 'danger', 'danger-soft'];
-const RADII = ['radius-sm', 'radius', 'radius-lg', 'radius-xl', 'radius-pill'];
+const COLORS = [
+  'bg', 'panel', 'panel-2', 'raise', 'border', 'border-strong',
+  'fg', 'fg-2', 'fg-3',
+  'accent', 'accent-soft',
+  'ok', 'ok-soft',
+  'warn', 'warn-soft',
+  'danger', 'danger-soft',
+];
+const RADII = [
+  { token: 'radius-sm', label: '6px' },
+  { token: 'radius', label: '8px' },
+  { token: 'radius-lg', label: '10px' },
+  { token: 'radius-xl', label: '20px' },
+  { token: 'radius-pill', label: '999px' },
+];
+const SHADOWS = [
+  { token: 'shadow-card', tw: 'shadow-card', desc: '플로팅 사이드바·벤토 카드' },
+  { token: 'shadow', tw: 'shadow-panel', desc: '오버레이·팝오버 패널' },
+];
 const SCALES = ['grey', 'blue', 'green', 'amber', 'red'];
 const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 
 const meta = { title: 'Tokens/Overview', parameters: { layout: 'padded' } } satisfies Meta;
 export default meta;
 
-/** 팔레트 원본. 500 = 기준색(버튼 배경), 50 = 틴트, 950 = 텍스트. */
+/** 팔레트 원본. 500 = 라이트 기준색, 400 = 다크 강조색, 50 = 틴트, 950 = 가장 진한 음영. */
 export const Palette: StoryObj = {
   render: () => (
     <div style={{ display: 'grid', gap: 14 }}>
@@ -17,7 +34,7 @@ export const Palette: StoryObj = {
           <code className="font-mono" style={{ fontSize: 11.5 }}>{s}</code>
           {STEPS.map((n) => (
             <div key={n} title={`--${s}-${n}`} style={{ display: 'grid', gap: 4, justifyItems: 'center' }}>
-              <div style={{ width: '100%', height: 40, borderRadius: 6, background: `var(--${s}-${n})` }} />
+              <div style={{ width: '100%', height: 40, borderRadius: 6, background: `var(--${s}-${n})`, border: '1px solid var(--border)' }} />
               <span className="text-fg-3" style={{ fontSize: 10.5 }}>{n}</span>
             </div>
           ))}
@@ -42,11 +59,30 @@ export const Colors: StoryObj = {
 
 export const Radius: StoryObj = {
   render: () => (
-    <div style={{ display: 'flex', gap: 12 }}>
-      {RADII.map((r) => (
-        <div key={r} style={{ display: 'grid', gap: 6, justifyItems: 'center' }}>
-          <div style={{ width: 56, height: 56, borderRadius: `var(--${r})`, background: 'var(--panel-2)', border: '1px solid var(--border-strong)' }} />
-          <code className="font-mono" style={{ fontSize: 11.5 }}>--{r}</code>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
+      {RADII.map(({ token, label }) => (
+        <div key={token} style={{ display: 'grid', gap: 6, justifyItems: 'center' }}>
+          <div style={{ width: 64, height: 64, borderRadius: `var(--${token})`, background: 'var(--panel)', border: '1px solid var(--border-strong)' }} />
+          <code className="font-mono" style={{ fontSize: 11.5 }}>--{token}</code>
+          <span className="text-fg-3" style={{ fontSize: 10.5 }}>{label}</span>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+export const Shadows: StoryObj = {
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, padding: 12 }}>
+      {SHADOWS.map(({ token, tw, desc }) => (
+        <div
+          key={token}
+          className="bg-panel border border-line p-4 grid gap-1"
+          style={{ width: 220, borderRadius: 'var(--radius-xl)', boxShadow: `var(--${token})` }}
+        >
+          <code className="font-mono" style={{ fontSize: 12 }}>--{token}</code>
+          <span className="text-fg-2" style={{ fontSize: 12 }}>{desc}</span>
+          <code className="font-mono text-fg-3" style={{ fontSize: 11 }}>{tw}</code>
         </div>
       ))}
     </div>

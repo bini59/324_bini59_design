@@ -18,7 +18,9 @@
   --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
   --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
   --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   /* 팔레트 스케일 직접 접근: bg-blue-100, text-red-700 ... 시맨틱 토큰으로 안 되는 경우에만. */
@@ -41,6 +43,7 @@
   --radius-pill: var(--radius-pill);
 
   --shadow-panel: var(--shadow);
+  --shadow-card: var(--shadow-card);
 }
 
 @layer base {
