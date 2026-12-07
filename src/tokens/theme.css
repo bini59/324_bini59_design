@@ -1,5 +1,5 @@
 /* 팔레트 (Toss + Apple 톤 쿨 그레이 & 시맨틱 스케일).
-   500 = 라이트 기준색(버튼 배경), 400 = 다크 강조색, 50 = 가장 옅은 틴트, 950 = 가장 진한 음영.
+   500 = 기준색, 700~800 = 라이트 시맨틱(WCAG AA 전경 대비), 400 = 다크 강조색, 50 = 가장 옅은 틴트, 950 = 가장 진한 음영.
    시맨틱 토큰(--bg, --accent ...)은 아래 스케일 또는 다크 전용 서피스 값을 사용한다. */
 :root {
   --grey-50: #f7f8fa;  --grey-100: #f2f4f6; --grey-200: #e5e8eb; --grey-300: #d1d6db; --grey-400: #b0b8c1;
@@ -56,14 +56,14 @@
   --fg: var(--grey-900);
   --fg-2: var(--grey-700);
   --fg-3: var(--grey-500);
-  --accent: var(--blue-500);
+  --accent: var(--blue-700);
   --accent-fg: #ffffff;
-  --accent-soft: color-mix(in srgb, var(--accent) 11%, transparent);
-  --ok: var(--green-500);
-  --ok-soft: color-mix(in srgb, var(--ok) 12%, transparent);
-  --warn: var(--amber-500);
-  --warn-soft: color-mix(in srgb, var(--warn) 13%, transparent);
-  --danger: var(--red-500);
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+  --ok: var(--green-800);
+  --ok-soft: color-mix(in srgb, var(--ok) 11%, transparent);
+  --warn: var(--amber-800);
+  --warn-soft: color-mix(in srgb, var(--warn) 12%, transparent);
+  --danger: var(--red-700);
   --danger-soft: color-mix(in srgb, var(--danger) 10%, transparent);
   --shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
   --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.06);
