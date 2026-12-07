@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { AppShell, type AuthenticatedUser } from './AppShell';
+import { AppShell, type AuthenticatedUser, type NavItem } from './AppShell';
+import { Badge } from './Badge';
 import { Button } from './Button';
 import { Card } from './Card';
 
@@ -12,6 +13,50 @@ const user: AuthenticatedUser = {
 };
 
 const Icon = ({ d }: { d: string }) => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="flex-none"><path d={d} /></svg>;
+
+const bentoNav: NavItem[] = [
+  { id: 'overview', label: '개요', href: '#overview', icon: <Icon d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" /> },
+  { id: 'users', label: '사용자', href: '#users', badge: <Badge tone="accent">12</Badge>, icon: <Icon d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /> },
+  { id: 'apps', label: '연결된 앱', href: '#apps', badge: <Badge tone="ok">4</Badge>, icon: <Icon d="M20 7h-9M14 17H5M17 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6M7 14a3 3 0 1 0 0 6 3 3 0 0 0 0-6" /> },
+  { id: 'alerts', label: '보안 알림', href: '#alerts', badge: <Badge tone="warn">2</Badge>, icon: <Icon d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" /> },
+  { id: 'settings', label: '설정', href: '#settings', icon: <Icon d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1" /> },
+];
+
+const BentoContent = () => (
+  <div className="grid gap-4">
+    <div className="grid gap-4 sm:grid-cols-3">
+      <div className="rounded-[20px] bg-panel p-5 shadow-card">
+        <div className="text-xs font-medium text-fg-3">활성 사용자</div>
+        <div className="mt-2 text-2xl font-bold tracking-tight text-fg">1,284</div>
+        <div className="mt-1 text-xs text-ok">+12.4% 지난 주 대비</div>
+      </div>
+      <div className="rounded-[20px] bg-panel p-5 shadow-card">
+        <div className="text-xs font-medium text-fg-3">SSO 세션</div>
+        <div className="mt-2 text-2xl font-bold tracking-tight text-fg">418</div>
+        <div className="mt-1 text-xs text-fg-2">4개 서비스 연결됨</div>
+      </div>
+      <div className="rounded-[20px] bg-panel p-5 shadow-card">
+        <div className="text-xs font-medium text-fg-3">보안 이벤트</div>
+        <div className="mt-2 text-2xl font-bold tracking-tight text-fg">2건</div>
+        <div className="mt-1 text-xs text-warn">검토 필요</div>
+      </div>
+    </div>
+    <div className="rounded-[20px] bg-panel p-6 shadow-card">
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <h2 className="m-0 text-base font-semibold text-fg">최근 활동</h2>
+          <p className="mt-1 mb-0 text-xs text-fg-3">Floating Dock + Toss Bento 레이아웃 예시</p>
+        </div>
+        <Badge tone="ok">정상 운영</Badge>
+      </div>
+      <div className="mt-4 grid gap-2.5">
+        {['kevin@bini59.dev · 관리자 로그인', 'auth.bini59.dev · OAuth 클라이언트 갱신', 'tp.bini59.dev · 새 세션 발급'].map((row) => (
+          <div key={row} className="rounded-[13px] bg-panel-2 px-3.5 py-2.5 text-[13px] text-fg-2">{row}</div>
+        ))}
+      </div>
+    </div>
+  </div>
+);
 
 const meta = {
   title: 'Components/AppShell',
@@ -38,6 +83,32 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Floating Dock + Toss Bento 쇼케이스 (Light, 배지 + 사이드바 프로필 + 하단 소프트 카드). */
+export const FloatingDockBento: Story = {
+  args: {
+    navLabel: 'Workspace',
+    nav: bentoNav,
+    activeId: 'users',
+    profilePlacement: 'sidebar',
+    sidebarFoot: (
+      <div className="flex items-center justify-between rounded-[13px] bg-panel-2 px-3 py-2 text-xs text-fg-2">
+        <span>클러스터 상태</span>
+        <Badge tone="ok">정상</Badge>
+      </div>
+    ),
+    topbarActions: <Button size="sm">사용자 초대</Button>,
+    crumb: <><span>Auth Admin</span><span>/</span><strong>사용자</strong></>,
+    children: <BentoContent />,
+  },
+};
+
+/** Floating Dock + Toss Bento 쇼케이스 (Dark). */
+export const FloatingDockBentoDark: Story = {
+  ...FloatingDockBento,
+  globals: { theme: 'dark' },
+};
+
 export const NoUser: Story = { args: { user: null } };
 
 /** 프로필을 톱바 대신 왼쪽 아래 사이드바에 둔다. 메뉴는 위로 열린다. */
