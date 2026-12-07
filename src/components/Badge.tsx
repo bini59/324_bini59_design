@@ -4,8 +4,8 @@ export type BadgeProps = HTMLAttributes<HTMLSpanElement> & { tone?: 'neutral' | 
 
 const TONE = {
   neutral: 'border border-line bg-panel-2 text-fg-2',
-  ok: 'bg-ok/15 text-ok',
-  warn: 'bg-warn/15 text-warn',
+  ok: 'bg-ok-soft text-ok',
+  warn: 'bg-warn-soft text-warn',
   danger: 'bg-danger-soft text-danger',
   accent: 'bg-accent-soft text-accent',
 };

@@ -1,0 +1,41 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import './home.css';
+
+<Meta title="Home" />
+
+<Unstyled>
+  <main className="design-home" lang="ko">
+    <header className="design-home__hero">
+      <div>
+        <h1>bini59 <span>Design</span></h1>
+        <p>React 컴포넌트와 디자인 토큰으로 bini59 프로젝트의 화면을 일관되게 구성합니다.</p>
+      </div>
+      <div className="design-home__art" aria-hidden="true">
+        <div className="design-home__swatches">
+          <span /><span /><span /><span /><span />
+        </div>
+      </div>
+    </header>
+
+    <nav aria-labelledby="design-home-shortcuts">
+      <h2 id="design-home-shortcuts">바로가기</h2>
+      <div className="design-home__cards">
+        <a href="./?path=/story/components-button--all" target="_top">
+          <h3>컴포넌트 예제</h3>
+          <p>Button의 변형과 상태를 한 화면에서 살펴보세요.</p>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="./?path=/story/tokens-overview--palette" target="_top">
+          <h3>디자인 토큰</h3>
+          <p>색상 팔레트와 토큰의 기준을 확인하세요.</p>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="./?path=/docs/readme--docs" target="_top">
+          <h3>설치 및 사용법</h3>
+          <p>패키지를 설치하고 Tailwind와 테마를 설정하세요.</p>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </nav>
+  </main>
+</Unstyled>
